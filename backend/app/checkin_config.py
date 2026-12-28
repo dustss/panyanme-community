@@ -1,0 +1,20 @@
+"""岩馆打卡距离与附近列表参数。"""
+
+# 到店额外经验奖励：用户坐标距岩馆不超过该距离（米）
+CHECKIN_ONSITE_BONUS_DISTANCE_M = 500
+# 兼容旧名
+CHECKIN_MAX_DISTANCE_M = CHECKIN_ONSITE_BONUS_DISTANCE_M
+
+# 「我在这儿」：直线 1km 或驾车 5 分钟内
+IM_HERE_MAX_DISTANCE_M = 1_000
+IM_HERE_MAX_DRIVING_DURATION_S = 300
+
+NEARBY_DEFAULT_RADIUS_M = 500
+NEARBY_MAX_RADIUS_M = 15_000
+
+# 驾车排序：直线距离粗筛上限（米），再经百度驾车耗时过滤
+NEARBY_DRIVING_PREFILTER_RADIUS_M = 60_000
+# 驾车排序：仅对直线距离最近的前 N 家岩馆批量算路并展示
+NEARBY_DRIVING_MAX_GYMS = 5
+# 默认仅展示驾车耗时不超过该值的岩馆（秒）
+NEARBY_DRIVING_MAX_DURATION_S = 3_600

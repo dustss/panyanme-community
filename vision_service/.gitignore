@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 模型权重（按需下载到本地；不入版本库）
+models/*.pth
+models/*.pt
+
+# 运行时文件
+data/images/*
+!data/images/.gitkeep
+data/wall_sessions/*
+!data/wall_sessions/.gitkeep
+outputs/masks_cache/*
+
+# 环境
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store

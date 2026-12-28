@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 用户上传文件不入库，但保留种子占位图
+uploads/*
+!uploads/seed_placeholder.svg

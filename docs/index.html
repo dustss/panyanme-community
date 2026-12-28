@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f1">
+<title>攀岩么 · 岩点高亮体验</title>
+<meta name="description" content="三面岩壁，四组岩点。点一颗、亮一颗，看看 MobileSAM 如何把攀岩线路从岩壁中分离出来。">
+<meta property="og:title" content="攀岩么 · 这条线用哪几个点？">
+<meta property="og:description" content="试着点亮岩壁上的一条线。免费体验，源码开放。">
+<meta property="og:image" content="https://dustss.github.io/panyanme-community/assets/cover.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="https://github.com/dustss/panyanme-community"><img width="34" height="34" src="assets/icon.png" alt="">攀岩么 <span>岩点高亮</span></a>
+  <a class="code" href="https://github.com/dustss/panyanme-community">GitHub 源码 ↗</a>
+</nav>
+<main>
+  <header>
+    <div>
+      <h1>这条线用哪几个点？</h1>
+      <p>点原图里的编号可以取消选点。再点一下，就能重新点亮。</p>
+    </div>
+    <div id="routes" role="group" aria-label="切换示例线路">
+      <button data-key="rose" aria-pressed="true"><i></i>粉线</button>
+      <button data-key="mint" aria-pressed="false"><i></i>绿线</button>
+      <button data-key="ink" aria-pressed="false"><i></i>黑线</button>
+      <button data-key="heart" aria-pressed="false"><i></i>爱心线</button>
+    </div>
+  </header>
+  <section class="viewer" aria-label="岩点高亮对比">
+    <div class="pair">
+      <div class="wall" id="source">
+        <img id="before" alt="多色岩点混排的原图">
+        <span class="label">原图 · 点选岩点</span>
+        <div id="markers" role="group" aria-label="切换这条线上的各个岩点"></div>
+      </div>
+      <div class="wall" id="result">
+        <img id="after" alt="选中的岩点保留原色，背景变为深灰">
+        <span class="label"><b></b>高亮结果</span>
+        <span id="count" role="status" aria-label="已选岩点"></span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="play" class="primary" type="button">▶ 逐点回放</button>
+      <button id="clear" type="button">清空</button>
+      <button id="all" type="button">全选</button>
+      <button id="download" type="button">下载 PNG ↓</button>
+    </div>
+  </section>
+  <div class="notes">
+    <p id="hint" aria-live="polite"></p>
+    <button id="share" type="button">复制当前选点链接</button>
+  </div>
+  <noscript>请开启 JavaScript 查看交互示例，或在 GitHub 项目首页看动图。</noscript>
+  <aside>
+    <h2>换成自己的岩壁照片</h2>
+    <p>这页使用 MobileSAM 预先分割好的岩点，浏览器实时合成高亮图。想试自己的照片，可以在电脑上运行独立工具，上传墙照，点选岩点，再用「负点模式」删去误选的部分。</p>
+    <div class="links">
+      <a href="https://github.com/dustss/rock-sam-highlighter#readme">获取独立工具 ↗</a>
+      <a href="https://github.com/dustss/panyanme-community#readme">搭建攀岩社区 ↗</a>
+      <a href="https://github.com/dustss/panyanme-community/issues/new/choose">分享你的线路 ↗</a>
+    </div>
+  </aside>
+</main>
+<footer>攀岩么 · 开源攀岩社区 <span>MIT 开源代码</span></footer>
+<script src="composite.js"></script>
+<script src="holds.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

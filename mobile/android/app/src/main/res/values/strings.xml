@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">攀岩么</string>
+    <string name="splash_title">攀岩么</string>
+    <string name="retry">重试</string>
+    <string name="error_network_title">网络不可用</string>
+    <string name="error_network_message">请检查 Wi‑Fi 或蜂窝数据连接。</string>
+    <string name="error_load_title">加载失败</string>
+    <string name="error_load_failed">页面加载失败，请检查网络后重试。</string>
+    <string name="update_downloading_title">正在下载更新</string>
+    <string name="update_downloading_message">正在下载新版本 %1$s…</string>
+    <string name="update_downloading_progress">正在下载新版本… %1$d%%</string>
+    <string name="update_ready_title">更新已就绪</string>
+    <string name="update_ready_message">新版本 %1$s 已下载，是否立即安装？</string>
+    <string name="update_install_action">安装</string>
+    <string name="update_install_permission_title">需要安装权限</string>
+    <string name="update_install_permission_message">请允许本应用安装更新，完成后返回应用继续安装。</string>
+    <string name="update_install_permission_action">去设置</string>
+</resources>

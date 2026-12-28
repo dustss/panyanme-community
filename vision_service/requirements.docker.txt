@@ -1,0 +1,14 @@
+# Docker 构建用（配合 Dockerfile USE_CPU_TORCH=1 + VISION_SAM_BACKEND=mobile_only）
+# 不含 torch/torchvision（单独从 PyTorch CPU wheel 安装，避免 PyPI 拉回 CUDA 大包）
+# 不含 segment-anything（prod 默认 vit_t 仅用 mobile_sam）
+
+numpy>=1.24
+Pillow>=10.0
+opencv-python-headless>=4.8
+timm>=0.9
+mobile_sam @ git+https://github.com/ChaoningZhang/MobileSAM.git
+open_clip_torch>=2.24
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+scipy>=1.11

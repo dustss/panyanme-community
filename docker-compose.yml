@@ -1,0 +1,99 @@
+# Development only. Run scripts/init-local.sh to generate fresh credentials.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-indoorclimbing}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD 必须显式设置（不要使用默认值）}
+      POSTGRES_DB: ${POSTGRES_DB:-indoorclimbing}
+    # 生产建议不直接暴露 5432，仅在 compose 内网可达
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-indoorclimbing} -d ${POSTGRES_DB:-indoorclimbing}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  vision:
+    build:
+      context: ./vision_service
+      args:
+        USE_CPU_TORCH: "1"
+        VISION_SAM_BACKEND: ${VISION_SAM_BACKEND:-mobile_only}
+    environment:
+      VISION_MODEL_TYPE: ${VISION_MODEL_TYPE:-vit_t}
+      VISION_MAX_SIDE: ${VISION_MAX_SIDE:-1536}
+      VISION_PRELOAD_SAM: ${VISION_PRELOAD_SAM:-1}
+      VISION_PRELOAD_CLIP: ${VISION_PRELOAD_CLIP:-1}
+      VISION_UPLOAD_IMAGE_TTL_SEC: ${VISION_UPLOAD_IMAGE_TTL_SEC:-21600}
+      VISION_MASK_CACHE_TTL_SEC: ${VISION_MASK_CACHE_TTL_SEC:-86400}
+      VISION_CLEANUP_INTERVAL_SEC: ${VISION_CLEANUP_INTERVAL_SEC:-1800}
+      # 留空 = 同 docker 网络内部调用，不需要鉴权 / CORS（主站后端通过 http://vision:8010 直连）
+      VISION_API_KEYS_JSON: ${VISION_API_KEYS_JSON:-}
+      VISION_CORS_ORIGINS: ${VISION_CORS_ORIGINS:-}
+    # 仅在本机 dev 暴露端口，方便 curl/Swagger 调试；生产用 deploy/docker-compose.prod.yml 不开放对外
+    ports:
+      - "127.0.0.1:8010:8010"
+    volumes:
+      - vision_models:/app/models
+      - vision_data:/app/data
+      - vision_outputs:/app/outputs
+      - vision_cache:/app/.cache
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - >-
+          import sys, json, urllib.request;
+          r = json.loads(urllib.request.urlopen('http://127.0.0.1:8010/api/health', timeout=3).read());
+          sys.exit(0 if r.get('model_ready') and r.get('vision', {}).get('loaded') else 1)
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+
+  backend:
+    build: ./backend
+    command: ["sh", "-ec", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    environment:
+      ENV: ${ENV:-dev}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-indoorclimbing}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-indoorclimbing}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET 必须显式设置为长度 >= 32 的强随机串}
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-10080}
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      STORAGE_LOCAL_ROOT: /app/uploads
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      TRUSTED_HOSTS: ${TRUSTED_HOSTS:-*}
+      WECHAT_MINIPROGRAM_APP_ID: ${WECHAT_MINIPROGRAM_APP_ID:-}
+      WECHAT_MINIPROGRAM_APP_SECRET: ${WECHAT_MINIPROGRAM_APP_SECRET:-}
+      BAIDU_MAP_SERVER_AK: ${BAIDU_MAP_SERVER_AK:-}
+      AUTO_SEED: ${AUTO_SEED:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      RATELIMIT_STORAGE_URI: ${RATELIMIT_STORAGE_URI:-memory://}
+      # 视觉评分：默认走同 compose 网络的 vision 容器
+      IMAGE_GUARD_MODE: ${IMAGE_GUARD_MODE:-on}
+      BOULDERING_API_BASE: ${BOULDERING_API_BASE:-http://vision:8010}
+      BOULDERING_API_KEY: ${BOULDERING_API_KEY:-}
+      IMAGE_GUARD_APPROVE_THRESHOLD: ${IMAGE_GUARD_APPROVE_THRESHOLD:-0.55}
+      IMAGE_GUARD_TIMEOUT_MS: ${IMAGE_GUARD_TIMEOUT_MS:-3000}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  uploads:
+  vision_models:
+  vision_data:
+  vision_outputs:
+  vision_cache:

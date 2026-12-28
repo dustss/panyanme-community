@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    height: 100%;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* iOS safe area helpers used in mobile sticky bars */
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm font-medium text-ink-900 transition hover:bg-ink-100 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-ink-900 text-white border-ink-900 hover:bg-ink-800;
+  }
+  .btn-danger {
+    @apply text-red-600 border-red-200 hover:bg-red-50;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm placeholder:text-ink-400 focus:border-ink-900 focus:outline-none focus:ring-1 focus:ring-ink-900;
+  }
+  .label {
+    @apply block text-xs font-medium text-ink-500 mb-1;
+  }
+  .chip {
+    @apply inline-flex items-center justify-center gap-1 rounded-full border border-ink-300 bg-white px-3 py-1 text-xs font-medium text-ink-700 transition hover:border-ink-900;
+  }
+  .chip-active {
+    @apply border-ink-900 bg-ink-900 text-white;
+  }
+}
+
+@layer utilities {
+  @keyframes try-plus-float {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -1.25rem);
+    }
+  }
+  .animate-try-plus {
+    animation: try-plus-float 0.7s ease-out forwards;
+  }
+}

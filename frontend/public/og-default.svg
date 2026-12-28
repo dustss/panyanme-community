@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="攀岩么">
+  <rect width="1200" height="630" fill="#f7f4ef"/>
+  <image href="/app-icon.png" x="490" y="150" width="220" height="220"/>
+  <text x="600" y="430" fill="#111827" font-family="system-ui, -apple-system, Segoe UI, PingFang SC, sans-serif" font-size="72" font-weight="600" text-anchor="middle">攀岩么</text>
+  <text x="600" y="490" fill="#64748b" font-family="system-ui, -apple-system, Segoe UI, PingFang SC, sans-serif" font-size="30" text-anchor="middle">按城市、岩馆、难度浏览抱石线路</text>
+</svg>

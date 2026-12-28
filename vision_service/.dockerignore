@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+data/images/*
+!data/images/.gitkeep
+models/*.pth
+models/*.pt
+outputs/masks_cache/*.pkl
+outputs/masks_cache/*.npz
+.env
+.env.*
+.pytest_cache/
